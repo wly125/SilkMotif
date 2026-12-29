@@ -21,7 +21,7 @@ SilkMotif 面向传统丝绸纹样的文化信息整理、视觉分析与设计�
 
 **基元（Motif）** 是在给定设计层级下，主体及其必要构成关系完整、能够独立复用的局部纹样单元。例如缠枝花卉纹样中的花、叶和枝条若共同形成一个完整构图，则基元范围应覆盖其必要连接关系。每幅评测图像由设计师复核的参考基元确定参考设计层级。
 
-**基元 Grounding（Motif Grounding）** 指从单幅纹样图像中定位符合该设计层级的完整基元实例。任务采用单图无模板设定，模型仅以纹样图像作为视觉输入，按优先级输出至多五个矩形候选框。参考基元用于确定标注层级和评价目标；人工确认框标记该层级下的有效实例。预测框可与同一图像的任一确认框匹配，定位准确性与排序表现使用 IoU 等指标评估。
+**基元 Grounding（Motif Grounding）** 指从单幅纹样图像中定位符合该设计层级的完整基元实例。任务采用单图无模板设定，模型仅以纹样图像作为视觉输入，按优先级输出至多五个矩形候选框。参考基元用于确定标注层级和评价目标。人工确认框标记该层级下的有效实例。预测框可与同一图像的任一确认框匹配，定位准确性与排序表现使用 IoU 等指标评估。
 
 ## 数据集
 
@@ -64,21 +64,26 @@ SilkMotif 面向传统丝绸纹样的文化信息整理、视觉分析与设计�
 
 ## 数据获取
 
-SilkMotif 按十卷独立组织，包含高清 PNG 图像、结构化属性 JSON、人工确认的 Grounding 坐标 CSV 和 JSON，以及派生裁图索引。各卷数据包整理完成后将通过 [Releases](https://github.com/wly125/SilkMotif/releases) 提供下载。
+SilkMotif 按十卷独立组织，包含高清 PNG 图像、结构化属性 JSON、人工确认的 Grounding 坐标 CSV 和 JSON，以及派生裁图索引。**SilkMotif v1.0 数据包已发布。** 请在 [GitHub Release v1.0](https://github.com/wly125/SilkMotif/releases/tag/v1.0) 下载完整数据，或通过下表按卷下载。
 
 | 卷册 | 原书图像 | 参考基元 | 派生裁图 | 确认框 | 数据包 |
 | :--- | ---: | ---: | ---: | ---: | :--- |
-| 暗花卷 | 337 | 146 | 571 | 1,223 | SilkMotif-AH.zip |
-| 汉唐卷 | 305 | 150 | 557 | 1,561 | SilkMotif-HT.zip |
-| 辽宋卷 | 232 | 108 | 321 | 541 | SilkMotif-LS.zip |
-| 金元卷 | 280 | 126 | 411 | 2,252 | SilkMotif-JY.zip |
-| 锦绣卷 | 346 | 170 | 399 | 501 | SilkMotif-JX.zip |
-| 图像卷 | 505 | 181 | 650 | 1,054 | SilkMotif-TX.zip + SilkMotif-TX-derived.zip |
-| 小件绣品卷 | 283 | 141 | 39 | 143 | SilkMotif-XJ.zip |
-| 少数民族卷 | 292 | 145 | 398 | 1,595 | SilkMotif-SM.zip |
-| 绒毯卷 | 172 | 83 | 213 | 293 | SilkMotif-RT.zip |
-| 装裱锦绫卷 | 283 | 142 | 436 | 505 | SilkMotif-ZB.zip |
+| 暗花卷 | 337 | 146 | 571 | 1,223 | [SilkMotif-AH.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-AH.zip) |
+| 汉唐卷 | 305 | 150 | 557 | 1,561 | [SilkMotif-HT.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-HT.zip) |
+| 辽宋卷 | 232 | 108 | 321 | 541 | [SilkMotif-LS.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-LS.zip) |
+| 金元卷 | 280 | 126 | 411 | 2,252 | [SilkMotif-JY.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-JY.zip) |
+| 锦绣卷 | 346 | 170 | 399 | 501 | [SilkMotif-JX.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-JX.zip) |
+| 图像卷 | 505 | 181 | 650 | 1,054 | [SilkMotif-TX.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-TX.zip) + [SilkMotif-TX-derived.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-TX-derived.zip) |
+| 小件绣品卷 | 283 | 141 | 39 | 143 | [SilkMotif-XJ.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-XJ.zip) |
+| 少数民族卷 | 292 | 145 | 398 | 1,595 | [SilkMotif-SM.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-SM.zip) |
+| 绒毯卷 | 172 | 83 | 213 | 293 | [SilkMotif-RT.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-RT.zip) |
+| 装裱锦绫卷 | 283 | 142 | 436 | 505 | [SilkMotif-ZB-base.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-ZB-base.zip) + [SilkMotif-ZB-derived.zip](https://github.com/wly125/SilkMotif/releases/download/v1.0/SilkMotif-ZB-derived.zip) |
 | **合计** | **3,035** | **1,392** | **3,995** | **9,668** | |
+
+发布清单与校验文件
+
+- [release-manifest.json](https://github.com/wly125/SilkMotif/releases/download/v1.0/release-manifest.json)
+- [SHA256SUMS.txt](https://github.com/wly125/SilkMotif/releases/download/v1.0/SHA256SUMS.txt)
 
 ### 文件结构与标注格式
 
@@ -86,7 +91,7 @@ SilkMotif 按十卷独立组织，包含高清 PNG 图像、结构化属性 JSON
 
 - `原图+历史实物图/` — 纹样复原图及历史实物图。
 - `基元图/` — 设计师确认的参考基元裁图。
-- `数据增强图/` — 派生裁图，含完整基元裁图和互补裁图；图像卷单独打包此目录，解压至同一位置即可合并。
+- `数据增强图/` — 派生裁图，含完整基元裁图和互补裁图；图像卷及装裱锦绫卷分别提供主包和派生裁图包，两包解压至同一位置即可合并。
 - `<卷名>.json` — 原文说明、图像路径、文化属性、图像关系及视觉属性。
 - `<卷名>_坐标标注.csv` 与 `grounding.json` — 每条基元定位记录的图像路径、数据划分、宽高及全部确认框。
 - `derived_index.json` — 派生裁图与原始 pair_id 的关联。
@@ -95,7 +100,7 @@ Grounding 框采用 0-based half-open 像素坐标 `[x1, y1, x2, y2]`，其中 `
 
 金元卷的 JY0051 另附论文评测使用的 930 × 658 历史输入快照，坐标与该快照匹配。原始复原图仍保留于数据集，此额外评测快照不计入 8,422 张图像。
 
-原始图文资料来自《中国古代丝绸设计素材图系》（中国丝绸博物馆，2019，赵丰总主编，浙江大学出版社）。原书图版及相关出版资料的版权归相应权利人所有。正式发布时将在本节说明数据获取方式及使用条款。
+原始图文资料来自《中国古代丝绸设计素材图系》（中国丝绸博物馆，2019，赵丰总主编，浙江大学出版社）。原书图版及相关出版资料的版权归相应权利人所有。数据包当前位于私有仓库，需获得访问权限方可下载。
 
 ## English overview
 
