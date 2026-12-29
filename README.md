@@ -8,14 +8,20 @@
 </p>
 
 <p align="center">
-  <a href="#数据集">数据集</a> · <a href="#数据划分">数据划分</a> · <a href="#数据获取">数据获取</a> · <a href="#english-overview">English</a>
+  <a href="#基元与基元-grounding">基元 Grounding</a> · <a href="#数据集">数据集</a> · <a href="#数据划分">数据划分</a> · <a href="#数据获取">数据获取</a> · <a href="#english-overview">English</a>
 </p>
 
 ## 简介
 
-SilkMotif 面向传统丝绸纹样的文化信息整理、视觉分析与设计复用，建立了融合历史图文资料、结构化文化语义、构图属性和基元位置标注的数据集。基元指在给定设计层级下主体及其必要构成关系完整、能够独立复用的纹样单元。
+SilkMotif 面向传统丝绸纹样的文化信息整理、视觉分析与设计复用，建立了融合历史图文资料、结构化文化语义、构图属性和基元位置标注的数据集。
 
 数据集基于《中国古代丝绸设计素材图系》全十卷，通过图文配对、多模态模型辅助标注、人工核验及专业设计师复核构建。其中 1,392 幅纹样复原图经过基元实例标注，可用于单图无模板基元定位研究。
+
+## 基元与基元 Grounding
+
+**基元（Motif）** 是在给定设计层级下，主体及其必要构成关系完整、能够独立复用的局部纹样单元。例如缠枝花卉纹样中的花、叶和枝条若共同形成一个完整构图，则基元范围应覆盖其必要连接关系。每幅评测图像由设计师复核的参考基元确定参考设计层级。
+
+**基元 Grounding（Motif Grounding）** 指从单幅纹样图像中定位符合该设计层级的完整基元实例。任务采用单图无模板设定，模型仅以纹样图像作为视觉输入，按优先级输出至多五个矩形候选框。参考基元用于确定标注层级和评价目标；人工确认框标记该层级下的有效实例。预测框可与同一图像的任一确认框匹配，定位准确性与排序表现使用 IoU 等指标评估。
 
 ## 数据集
 
@@ -33,11 +39,6 @@ SilkMotif 面向传统丝绸纹样的文化信息整理、视觉分析与设计�
 <p align="center">
   <img alt="数据集构建与标注流程" src="assets/dataset-construction.png" width="100%"><br>
   <em>SilkMotif 数据集的构建与标注概况（论文图 2）</em>
-</p>
-
-<p align="center">
-  <img alt="题材与文化语义分布" src="assets/dataset-distribution.png" width="76%"><br>
-  <em>纹样题材与文化语义分布（论文图 3）</em>
 </p>
 
 ### 数据样例
@@ -63,7 +64,36 @@ SilkMotif 面向传统丝绸纹样的文化信息整理、视觉分析与设计�
 
 ## 数据获取
 
-**发布状态：准备中。** 本仓库目前提供项目介绍与论文中的数据展示图。正式数据包、标注文件及基准划分的下载入口将在整理完成后更新于此。
+SilkMotif 按十卷独立组织，包含高清 PNG 图像、结构化属性 JSON、人工确认的 Grounding 坐标 CSV 和 JSON，以及派生裁图索引。各卷数据包整理完成后将通过 [Releases](https://github.com/wly125/SilkMotif/releases) 提供下载。
+
+| 卷册 | 原书图像 | 参考基元 | 派生裁图 | 确认框 | 数据包 |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| 暗花卷 | 337 | 146 | 571 | 1,223 | SilkMotif-AH.zip |
+| 汉唐卷 | 305 | 150 | 557 | 1,561 | SilkMotif-HT.zip |
+| 辽宋卷 | 232 | 108 | 321 | 541 | SilkMotif-LS.zip |
+| 金元卷 | 280 | 126 | 411 | 2,252 | SilkMotif-JY.zip |
+| 锦绣卷 | 346 | 170 | 399 | 501 | SilkMotif-JX.zip |
+| 图像卷 | 505 | 181 | 650 | 1,054 | SilkMotif-TX.zip + SilkMotif-TX-derived.zip |
+| 小件绣品卷 | 283 | 141 | 39 | 143 | SilkMotif-XJ.zip |
+| 少数民族卷 | 292 | 145 | 398 | 1,595 | SilkMotif-SM.zip |
+| 绒毯卷 | 172 | 83 | 213 | 293 | SilkMotif-RT.zip |
+| 装裱锦绫卷 | 283 | 142 | 436 | 505 | SilkMotif-ZB.zip |
+| **合计** | **3,035** | **1,392** | **3,995** | **9,668** | |
+
+### 文件结构与标注格式
+
+每卷文件夹包含：
+
+- `原图+历史实物图/` — 纹样复原图及历史实物图。
+- `基元图/` — 设计师确认的参考基元裁图。
+- `数据增强图/` — 派生裁图，含完整基元裁图和互补裁图；图像卷单独打包此目录，解压至同一位置即可合并。
+- `<卷名>.json` — 原文说明、图像路径、文化属性、图像关系及视觉属性。
+- `<卷名>_坐标标注.csv` 与 `grounding.json` — 每条基元定位记录的图像路径、数据划分、宽高及全部确认框。
+- `derived_index.json` — 派生裁图与原始 pair_id 的关联。
+
+Grounding 框采用 0-based half-open 像素坐标 `[x1, y1, x2, y2]`，其中 `0 ≤ x1 < x2 ≤ width`，`0 ≤ y1 < y2 ≤ height`。坐标以 `grounding.json` 的 `benchmark_image` 为准；`reference_motif` 指向参考基元裁图，`reconstructed_image` 指向纹样复原图。`pair_id` 与 `chunk_id` 分别用于跨文件匹配和关联语义记录。
+
+金元卷的 JY0051 另附论文评测使用的 930 × 658 历史输入快照，坐标与该快照匹配。原始复原图仍保留于数据集，此额外评测快照不计入 8,422 张图像。
 
 原始图文资料来自《中国古代丝绸设计素材图系》（中国丝绸博物馆，2019，赵丰总主编，浙江大学出版社）。原书图版及相关出版资料的版权归相应权利人所有。正式发布时将在本节说明数据获取方式及使用条款。
 
@@ -71,11 +101,11 @@ SilkMotif 面向传统丝绸纹样的文化信息整理、视觉分析与设计�
 
 SilkMotif is a dataset and benchmark for the analysis and design-oriented reuse of traditional Chinese silk patterns. It integrates historical image-text correspondences, structured cultural and compositional attributes, reference motif crops reviewed by professional designers, and manually verified motif instances.
 
-The collection comprises **8,422 images**. The template-free localization benchmark comprises **1,392 reconstructed patterns** and **9,668 verified instance boxes**. Each benchmark image is associated with a reference design unit and its instances at the same design level. The model receives a single reconstructed pattern and returns up to five ranked bounding boxes.
+The collection comprises **8,422 images**. The template-free localization benchmark comprises **1,392 reconstructed patterns** and **9,668 verified instance boxes**. A **motif** is a structurally complete, independently reusable design unit at a specified design level. **Motif grounding** localizes complete instances that correspond to that level, given only a single pattern image. The designer-reviewed reference motif defines the target design level for annotation and evaluation. Models return up to five ranked rectangular candidates, which are compared against the verified instance boxes.
 
 The benchmark is split by source page into 809 training, 271 validation, 277 test, and 35 early development images.
 
-Data and download instructions are being prepared. This repository will be updated with the dataset access information and terms of use.
+The ten volumes are packaged separately with PNG images, structured semantic JSON, grounding CSV/JSON annotations, and a derived-crop index. Grounding coordinates are zero-based, half-open pixel coordinates in xyxy format, relative to the benchmark image. Download information is provided in the Data Access section.
 
 ## 论文与引用 / Paper & Citation
 
